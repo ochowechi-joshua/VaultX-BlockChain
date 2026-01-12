@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VaultX Hub | Secure Staking & Governance</title>
+    <meta name="description" content="Stake VLX tokens, vote on proposals, and earn rewards securely">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="assets/images/logos/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/images/logos/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/images/logos/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/images/logos/apple-touch-icon.png">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Lottie Animation -->
+    <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+    
+    <!-- Ethers.js -->
+    <script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.min.js"></script>
+</head>
+<body>
+    <!-- Background Images -->
+    <div class="background-images">
+        <!-- Hero Background -->
+        <img src="assets/images/backgrounds/hero-bg.jpg" alt="Blockchain Background" class="hero-bg">
+        
+        <!-- Particles Overlay -->
+        <div class="particles-overlay"></div>
+        
+        <!-- Gradient Mesh -->
+        <img src="assets/images/ui/gradient-mesh.svg" alt="Gradient Mesh" class="gradient-mesh">
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <!-- SVG Logo -->
+                <img src="assets/images/logos/logo.svg" alt="VaultX Logo" class="logo-img">
+                <span class="logo-text">VaultX</span>
+            </div>
+            <div class="nav-links">
+                <a href="#dashboard">
+                    <img src="assets/images/icons/dashboard.svg" alt="Dashboard" class="nav-icon">
+                    Dashboard
+                </a>
+                <a href="#staking">
+                    <img src="assets/images/icons/staking.svg" alt="Staking" class="nav-icon">
+                    Staking
+                </a>
+                <a href="#governance">
+                    <img src="assets/images/icons/governance.svg" alt="Governance" class="nav-icon">
+                    Governance
+                </a>
+                <a href="#rewards">
+                    <img src="assets/images/icons/rewards.svg" alt="Rewards" class="nav-icon">
+                    Rewards
+                </a>
+            </div>
+            <div class="wallet-section">
+                <button id="connectWalletBtn" class="btn-wallet">
+                    <img src="assets/images/icons/wallet.svg" alt="Wallet" class="wallet-icon">
+                    <span>Connect Wallet</span>
+                </button>
+                <div id="walletInfo" class="wallet-info hidden">
+                    <img src="assets/images/icons/eth.svg" alt="Ethereum" class="network-icon">
+                    <span id="walletAddress"></span>
+                    <span id="networkBadge"></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Hero Section -->
+        <section class="hero" id="dashboard">
+            <div class="hero-content">
+                <h1>
+                    <span class="hero-title">Secure Your Future with</span>
+                    <span class="hero-highlight">VaultX Staking</span>
+                </h1>
+                <p class="hero-subtitle">Stake VLX tokens, participate in governance, and earn competitive rewards in a secure, decentralized platform.</p>
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <img src="assets/images/icons/tvl.svg" alt="TVL">
+                        <span>$42.8M+ TVL</span>
+                    </div>
+                    <div class="hero-stat">
+                        <img src="assets/images/icons/apy.svg" alt="APY">
+                        <span>Up to 18.5% APY</span>
+                    </div>
+                    <div class="hero-stat">
+                        <img src="assets/images/icons/users.svg" alt="Users">
+                        <span>12.5K+ Stakers</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Grid -->
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <img src="assets/images/icons/total-value.svg" alt="Total Value Locked">
+                </div>
+                <h3>Total Value Locked</h3>
+                <p id="totalValueLocked">0 VLX</p>
+                <div class="stat-trend">
+                    <img src="assets/images/icons/trend-up.svg" alt="Trend Up">
+                    <span>+5.2% this week</span>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <img src="assets/images/icons/stakers.svg" alt="Active Stakers">
+                </div>
+                <h3>Active Stakers</h3>
+                <p id="activeStakers">0</p>
+                <div class="stat-trend">
+                    <img src="assets/images/icons/users-up.svg" alt="Users Up">
+                    <span>+342 new stakers</span>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <img src="assets/images/icons/apy-large.svg" alt="Current APY">
+                </div>
+                <h3>Current APY</h3>
+                <p id="currentAPY">15.5%</p>
+                <div class="stat-trend">
+                    <img src="assets/images/icons/percentage.svg" alt="Percentage">
+                    <span>Best in market</span>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <img src="assets/images/icons/proposals.svg" alt="Active Proposals">
+                </div>
+                <h3>Active Proposals</h3>
+                <p id="activeProposals">0</p>
+                <div class="stat-trend">
+                    <img src="assets/images/icons/vote.svg" alt="Vote">
+                    <span>Cast your vote</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Staking Section -->
+        <section class="staking-section" id="staking">
+            <div class="section-header">
+                <h2>
+                    <img src="assets/images/icons/stake-large.svg" alt="Stake">
+                    Stake VLX Tokens
+                </h2>
+                <p>Lock your VLX tokens to secure the network and earn rewards</p>
+            </div>
+            
+            <div class="staking-content">
+                <div class="staking-card">
+                    <div class="card-header">
+                        <img src="assets/images/icons/vault-card.svg" alt="Vault">
+                        <h3>Staking Pool</h3>
+                    </div>
+                    
+                    <div class="balance-info">
+                        <div class="balance-item">
+                            <img src="assets/images/icons/wallet-balance.svg" alt="Wallet">
+                            <div>
+                                <span class="label">Wallet Balance</span>
+                                <span class="value" id="walletBalance">0</span>
+                                <span class="unit">VLX</span>
+                            </div>
+                        </div>
+                        <div class="balance-item">
+                            <img src="assets/images/icons/staked.svg" alt="Staked">
+                            <div>
+                                <span class="label">Staked Amount</span>
+                                <span class="value" id="stakedAmount">0</span>
+                                <span class="unit">VLX</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="stake-form">
+                        <div class="input-group">
+                            <img src="assets/images/icons/amount.svg" alt="Amount">
+                            <input type="number" 
+                                   id="stakeAmount" 
+                                   placeholder="Enter amount to stake"
+                                   min="0"
+                                   step="0.1">
+                            <button class="btn-max" onclick="setMaxAmount()">
+                                <img src="assets/images/icons/max.svg" alt="Max">
+                                MAX
+                            </button>
+                        </div>
+                        
+                        <div class="stake-actions">
+                            <button class="btn-primary" onclick="stakeTokens()">
+                                <img src="assets/images/icons/lock.svg" alt="Lock">
+                                <span>Stake Tokens</span>
+                            </button>
+                            <button class="btn-secondary" onclick="unstakeTokens()">
+                                <img src="assets/images/icons/unlock.svg" alt="Unlock">
+                                <span>Unstake</span>
+                            </button>
+                        </div>
+                        
+                        <div class="stake-info">
+                            <div class="info-item">
+                                <img src="assets/images/icons/reward-calc.svg" alt="Reward">
+                                <span>Estimated Annual Rewards:</span>
+                                <strong id="estimatedRewards">0 VLX</strong>
+                            </div>
+                            <div class="info-item">
+                                <img src="assets/images/icons/clock.svg" alt="Clock">
+                                <span>Unstaking Period:</span>
+                                <strong>14 days</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="rewards-card">
+                    <div class="card-header">
+                        <img src="assets/images/icons/gift-large.svg" alt="Gift">
+                        <h3>Your Rewards</h3>
+                    </div>
+                    
+                    <div class="rewards-display">
+                        <div class="reward-visual">
+                            <img src="assets/images/ui/reward-visual.svg" alt="Reward Visualization">
+                        </div>
+                        <p class="reward-amount" id="pendingRewards">0 VLX</p>
+                        <button class="btn-claim" onclick="claimRewards()">
+                            <img src="assets/images/icons/claim.svg" alt="Claim">
+                            Claim Rewards
+                        </button>
+                    </div>
+                    
+                    <div class="reward-history">
+                        <h4>
+                            <img src="assets/images/icons/history.svg" alt="History">
+                            Reward History
+                        </h4>
+                        <div id="rewardHistory" class="history-list">
+                            <!-- History items will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Governance Section -->
+        <section class="governance-section" id="governance">
+            <div class="section-header">
+                <h2>
+                    <img src="assets/images/icons/governance-large.svg" alt="Governance">
+                    Governance Proposals
+                </h2>
+                <p>Participate in platform decisions and shape the future of VaultX</p>
+            </div>
+            
+            <div class="proposal-filters">
+                <button class="filter-btn active" data-filter="all">
+                    <img src="assets/images/icons/all.svg" alt="All">
+                    All Proposals
+                </button>
+                <button class="filter-btn" data-filter="active">
+                    <img src="assets/images/icons/active.svg" alt="Active">
+                    Active
+                </button>
+                <button class="filter-btn" data-filter="passed">
+                    <img src="assets/images/icons/passed.svg" alt="Passed">
+                    Passed
+                </button>
+                <button class="filter-btn" data-filter="failed">
+                    <img src="assets/images/icons/failed.svg" alt="Failed">
+                    Failed
+                </button>
+            </div>
+
+            <div id="proposalsList" class="proposals-list">
+                <!-- Proposals will be loaded here -->
+            </div>
+
+            <!-- Admin Section -->
+            <div class="create-proposal" id="adminSection">
+                <h3>
+                    <img src="assets/images/icons/create.svg" alt="Create">
+                    Create New Proposal
+                </h3>
+                <div class="proposal-form">
+                    <div class="form-group">
+                        <img src="assets/images/icons/title.svg" alt="Title">
+                        <input type="text" id="proposalTitle" placeholder="Proposal Title">
+                    </div>
+                    <div class="form-group">
+                        <img src="assets/images/icons/description.svg" alt="Description">
+                        <textarea id="proposalDescription" placeholder="Detailed description of your proposal..."></textarea>
+                    </div>
+                    <button class="btn-primary" onclick="createProposal()">
+                        <img src="assets/images/icons/submit.svg" alt="Submit">
+                        Submit Proposal
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features-section">
+            <div class="section-header">
+                <h2>Why Choose VaultX?</h2>
+                <p>Industry-leading features for maximum security and returns</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <img src="assets/images/icons/security.svg" alt="Security">
+                    <h4>Bank-Level Security</h4>
+                    <p>Multi-signature wallets and audit smart contracts</p>
+                </div>
+                <div class="feature-card">
+                    <img src="assets/images/icons/rewards-feature.svg" alt="High Rewards">
+                    <h4>High APY Rewards</h4>
+                    <p>Competitive returns optimized for maximum yield</p>
+                </div>
+                <div class="feature-card">
+                    <img src="assets/images/icons/governance-feature.svg" alt="Governance">
+                    <h4>True Governance</h4>
+                    <p>Direct voting power proportional to your stake</p>
+                </div>
+                <div class="feature-card">
+                    <img src="assets/images/icons/mobile.svg" alt="Mobile">
+                    <h4>Mobile Optimized</h4>
+                    <p>Seamless experience on all devices</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <img src="assets/images/logos/logo-white.svg" alt="VaultX">
+                <p>Secure Staking & Governance Platform</p>
+            </div>
+            
+            <div class="footer-links">
+                <div class="link-group">
+                    <h4>Platform</h4>
+                    <a href="#staking">Staking</a>
+                    <a href="#governance">Governance</a>
+                    <a href="#rewards">Rewards</a>
+                    <a href="#dashboard">Dashboard</a>
+                </div>
+                <div class="link-group">
+                    <h4>Resources</h4>
+                    <a href="#">Documentation</a>
+                    <a href="#">Whitepaper</a>
+                    <a href="#">FAQ</a>
+                    <a href="#">Blog</a>
+                </div>
+                <div class="link-group">
+                    <h4>Community</h4>
+                    <a href="#">Twitter</a>
+                    <a href="#">Discord</a>
+                    <a href="#">Telegram</a>
+                    <a href="#">GitHub</a>
+                </div>
+            </div>
+            
+            <div class="footer-newsletter">
+                <h4>Stay Updated</h4>
+                <p>Subscribe to our newsletter for updates</p>
+                <div class="newsletter-form">
+                    <input type="email" placeholder="Your email">
+                    <button>Subscribe</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2024 VaultX. All rights reserved.</p>
+            <div class="footer-legal">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Cookie Policy</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Transaction Modal -->
+    <div id="transactionModal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">
+                <img src="assets/images/icons/close.svg" alt="Close">
+            </span>
+            <h3 id="modalTitle">Transaction</h3>
+            <div class="modal-body">
+                <div class="tx-status">
+                    <!-- Lottie Animation -->
+                    <lottie-player
+                        src="assets/animations/loading.json"
+                        background="transparent"
+                        speed="1"
+                        style="width: 100px; height: 100px; margin: 0 auto;"
+                        loop
+                        autoplay>
+                    </lottie-player>
+                    <p id="txMessage">Processing transaction...</p>
+                </div>
+                <a id="txHashLink" class="tx-link hidden" target="_blank">
+                    <img src="assets/images/icons/explorer.svg" alt="Explorer">
+                    View on Explorer
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal hidden">
+        <div class="modal-content success">
+            <div class="success-animation">
+                <lottie-player
+                    src="assets/animations/success.json"
+                    background="transparent"
+                    speed="1"
+                    style="width: 150px; height: 150px;"
+                    autoplay>
+                </lottie-player>
+            </div>
+            <h3>Transaction Successful!</h3>
+            <p id="successMessage">Your transaction has been confirmed.</p>
+            <button class="btn-primary" onclick="closeSuccessModal()">Continue</button>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="overlay hidden">
+        <div class="loader">
+            <img src="assets/images/animations/loading.svg" alt="Loading" class="loading-spinner">
+            <p>Loading Platform Data...</p>
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
